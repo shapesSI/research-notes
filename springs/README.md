@@ -50,4 +50,4 @@ Different mechanical systems with identical spectra have a long history. [Gladwe
 
 We are looking for earlier work that permutes **the same five distinct strengths** while keeping all six masses equal, or gives the equivalent bead construction. A related [inverse problem for beaded strings](https://personal.math.vt.edu/embree/73103.pdf#page=17) treats additional symmetry conditions. We found no earlier source for this specific family. That is a limited literature observation.
 
-The shapesSI run supplied the family. Its illustrative value $t=2$ fell outside its stated domain. Codex selected the in-domain example and verified the family by interpolation. [Methods](../METHODS.md) · [Try it](../TRY.md) · [All results](../README.md)
+DeepSeek supplied the family. Its illustrative value $t=2$ fell outside its stated domain. Codex selected the in-domain example and verified the family by interpolation. [Methods](../METHODS.md) · [Try it](../TRY.md) · [All results](../README.md)

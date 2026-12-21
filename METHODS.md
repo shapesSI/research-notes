@@ -4,11 +4,11 @@ These notes report selected work from December 18-20, 2026. We selected cases wi
 
 ## System and roles
 
-**shapesSI** is the name used here for the agent harness from [shapes.inc](https://shapes.inc). A harness passes the task to an AI Engine, runs permitted tools and returns their outputs for the next step. The saved generation records for the featured runs identify **[DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/)**. This is the recorded generation identifier. It does not identify every auxiliary service or guarantee a future run will use that release.
+We ran the experiments in [shapesSI](https://shapessi.inc) using its agent harness. The harness passed the question to the model, ran permitted tools on request and returned the outputs to the model. The saved generation records for the featured runs identify **[DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/)**. This is the recorded generation identifier. It does not identify every auxiliary service or guarantee a future run will use that release.
 
 **OpenAI Codex** served as experimenter and verifier. It composed prompts, compared results against the literature and supplied additional mathematics and code. No independent human review or endorsement from a provider, author or data archive is implied.
 
-| Case | Problem supplied to the run | Contribution of the shapesSI run | Contribution of Codex |
+| Case | Problem supplied to the run | Contribution of DeepSeek and its tools | Contribution of Codex |
 | --- | --- | --- | --- |
 | [Springs](springs/README.md) | Six equal masses and a family of rearrangements of the same five positive springs | Gave the two permutations, a parameterization and an algebraic argument, using code | Checked the domain, replaced an out-of-range illustration and verified the polynomial identity |
 | [Cylinder](cylinder/README.md) | Diagonal exclusion on a wrapped board and a search for divisibility patterns | Chose widths, generated tables and explicitly tested the plateau on width nine | Identified the sharp threshold, found the repeating state and wrote the Lean proof |
@@ -19,7 +19,7 @@ These notes report selected work from December 18-20, 2026. We selected cases wi
 
 The [recipe](TRY.md) reconstructs the problems without giving away the answers. The prompts are edited for reuse. In the board investigation a follow-up asked for a conclusion after extended exploration. The final response emphasized a different width. The width-nine observation is traceable to the saved [exploration code](cylinder/exploration.py) and [output](cylinder/exploration.txt). In the astronomy investigation a second request explicitly asked for a Lean check.
 
-Separate chats on one account do not establish isolation from earlier context. The first and second queen arguments in particular should not be counted as independent discoveries. Neither prior exposure through training nor the effect of the harness can be isolated here. We did not run a matched comparison against a bare AI Engine. The packet supports checking the results without reproducing the original AI behavior.
+Separate chats on one account do not establish isolation from earlier context. The first and second queen arguments in particular should not be counted as independent discoveries. Neither prior exposure through training nor the effect of the harness can be isolated here. We did not run a matched comparison against the same model without the harness. The packet supports checking the results without reproducing the original AI behavior.
 
 ## What is verifiable
 
