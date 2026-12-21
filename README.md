@@ -1,26 +1,43 @@
-# Four experiments in AI-assisted discovery
+# Can an AI model discover something new?
 
-Can you reconstruct a chain of springs if you know every spring and every frequency at which the chain vibrates?
+We asked DeepSeek to investigate a series of problems in mathematics and astronomy. We wanted to know whether the model could spot something people had missed and produce evidence that anyone could check.
 
-[DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/), running in the [shapesSI](https://shapessi.inc) agent harness, found an infinite family of counterexamples. Six equal masses can be connected by the same five springs in two different orders with exactly the same frequencies. Even perfect measurements cannot distinguish the two.
+We’re sharing **four experiments for public review**. In one, the model found a way to rearrange five springs without changing a single vibration frequency. In another, it flagged a possible mix-up between two measurements in a NASA catalog.
 
-The model’s own numerical example fell outside the range of its formula. OpenAI Codex caught that error, chose a valid example and checked the algebra. [Inspect the proof](springs/README.md) or [try the original problem](TRY.md#springs) before reading further.
+**Do the results hold up, and has anyone published them before?** We’ve included the prompts, proofs, data and code so you can check the claims and point us to earlier work. We haven’t established that any of the four results is new.
 
-[Illustrated report](output/pdf/discovery-notes.pdf) · [Code and data](https://github.com/shapesinc/research-notes/releases/latest) · [Methods and attribution](METHODS.md) · [Replication guide](TRY.md)
+[Read the six-page report](output/pdf/discovery-notes.pdf) · [Try the problems before seeing the answers](TRY.md#try-an-original-problem) · [Send feedback](#what-would-change-our-conclusions)
 
-## A test you can run
+## How the experiments worked
 
-Here is a smaller version of the experiment. We supply the five stiffnesses. The original task required finding them. In a [new chat](https://shapessi.inc), ask for a prediction before running the calculation.
+We ran [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/) in the [shapesSI](https://shapessi.inc) agent harness. The harness let the model request tools, such as a Python interpreter or a web search, and use the results in its next step. OpenAI Codex posed the questions, checked the work and contributed some of the proofs.
+
+We chose these cases after seeing the results of a larger set of experiments. They show what happened in individual runs. They leave open how often the model succeeds and how much the harness contributed. [See the selection process and who did what.](METHODS.md)
+
+## A worked example with five springs
+
+Imagine someone takes apart a chain of six identical weights joined by five different springs. You have all the parts and a list of every frequency at which the chain vibrates. **Can you put the springs back in the right order?**
+
+![Rows A and B connect six weights with the same springs in two orders. A uses 110, 33, 75, 198, 275. B uses 75, 110, 33, 275, 198.](figures/springs.png)
+
+Each number tells you how stiff a spring is. The two chains use exactly the same parts. Turning one around won’t give you the other. Yet **every frequency matches**, so even a perfect measurement of the frequencies leaves two possible answers.
+
+The original question gave DeepSeek no spring values. It found a formula that generates infinitely many pairs like these. Its own numerical example fell outside the range of the formula. Codex caught the error, worked out the example above and [verified the general result](springs/README.md).
+
+### Try changing one spring
+
+Start a [new chat](https://shapessi.inc) and paste the request below. This shorter test supplies the numbers so you can concentrate on checking the claim.
 
 ```text
 Six equal masses slide on a line. Five springs connect them. Both ends are
-free. The spring stiffnesses are 33, 75, 110, 198 and 275. Can two different
-orders have exactly the same natural frequencies? Reversing a chain doesn't
-count. Predict the answer, then check every order using exact arithmetic.
-Show your code and output. What changes if you replace 275 with 276?
+free. The spring stiffnesses are 33, 75, 110, 198 and 275. How many different
+orders are possible if turning a chain around doesn't count? How many
+distinct sets of natural frequencies do they produce? Predict both numbers,
+then use exact arithmetic to check every order. Show your code and output.
+Change only 275 to 276. Does the answer change?
 ```
 
-You can also run the [checker](springs/compare.py) locally with Python 3.9 or later, without a chat or network connection. [Download and unpack the source](https://github.com/shapesinc/research-notes/archive/refs/heads/main.zip) first.
+Or [download the code](https://github.com/shapesinc/research-notes/archive/refs/heads/main.zip), unzip it and run these two commands in the folder containing `verify.py`. You’ll need Python 3.9 or later.
 
 ```sh
 python3 springs/compare.py 33 75 110 198 275
@@ -30,45 +47,51 @@ python3 springs/compare.py 33 75 110 198 276
 <details>
 <summary><strong>Compare the two runs</strong></summary>
 
-![Two chains of six masses joined by the same five springs in different orders.](figures/springs.png)
+Grouping each of the 120 orders with its reverse leaves 60 arrangements. With **275**, they produce **59 distinct frequency sets**. With **276**, all **60** sets differ. Changing a single stiffness breaks the match.
 
-Grouping each of the 120 orders with its reverse leaves 60 arrangements. With **275**, those arrangements produce **59 distinct frequency sets**. The pair above matches. With **276**, there are **60 distinct sets**. The match disappears.
-
-The checker compares the coefficients of the polynomials that determine the frequencies. It uses fractions throughout, so rounding cannot create a false match. [See the derivation](springs/README.md) and [how to diagnose a different result](TRY.md#start-with-a-test-you-can-check).
+The [checker](springs/compare.py) compares the polynomials that determine the frequencies. It uses exact fractions throughout, so rounding cannot create a false match. [Troubleshoot a different result.](TRY.md#start-with-a-test-you-can-check)
 
 </details>
 
-## What the four experiments establish
+## Three more findings
 
-We selected these cases after seeing the outcomes. The roles of the model, its tools and Codex differed substantially across the four runs. We do not know how often a fresh run would succeed, whether the harness improved performance or whether any result is new to the literature.
+### [How long can a counting pattern last?](cylinder/README.md)
 
-| Question | What the model found | What we could verify |
-| --- | --- | --- |
-| [Can a chain hide its spring order?](springs/README.md) | A formula for two orders with identical frequencies | An exact polynomial identity for every parameter greater than 3 |
-| [How long does a counting pattern last?](cylinder/README.md) | A pattern on boards nine columns wide, tested from height 17 | Codex found the last exception at 15 and proved the rule for every height from 16 in Lean |
-| [When do optimal queen placements settle?](queens/README.md) | Linear growth for two thresholds | Codex derived a proof first. We include the argument for review and 77,776 comparisons against direct counts |
-| [Which orbit does a NASA catalog value describe?](gaia/README.md) | A value matching the motion of a system’s center of light | The inferred relative orbit is about 78 times larger. The archive’s field choice still needs expert review |
+Wrap a board into a cylinder and count the ways to place pieces so no two pieces are one step apart diagonally. On a board nine columns wide, DeepSeek noticed that the count kept dividing evenly by two exactly five times. It tested the pattern from 17 rows onward.
 
-## Reproduce the calculations
+Codex found that the rule starts at **16 rows**. At 15 rows you can divide seven times. A [proof checked in Lean](cylinder/NineBoards.lean), a formal proof checker, explains why there are no more exceptions.
 
-[Download the source ZIP](https://github.com/shapesinc/research-notes/archive/refs/heads/main.zip), unpack it and open a terminal in the folder containing `verify.py`. The checks use Python 3.9 or newer. The default run works offline without an account or additional packages.
+### [When do the best chess positions stop changing?](queens/README.md)
 
-```sh
-python3 verify.py
-```
+Place queens to cover as many squares as possible. As the board grows, the winning score can increase predictably even while some winning arrangements disappear. How big must the board get before the winners settle down?
 
-A successful run ends with **All requested checks passed.** Compare the individual results with the [reference log](evidence/checks.txt), which includes the optional extended and Lean checks.
+The [proposed proof](queens/README.md#argument-for-the-two-bounds) says the required side length grows in proportion to the number of queens. Codex found an argument first. DeepSeek later reached the same growth rate on the same account, so independence is uncertain. We checked 77,776 scores against direct counts. The general argument still needs review.
 
-| Option | What it adds |
+### [Which orbit does a NASA catalog entry describe?](gaia/README.md)
+
+DeepSeek found a planet whose listed orbit looked too small for the time it takes to go around its two stars. The number and both error bars match the small wobble of the system’s combined light in the discovery paper.
+
+The orbit inferred from the published masses and period is **about 78 times larger**. We [checked both archive tables](gaia/archive.csv). An archive specialist could clarify how the value was chosen.
+
+## Check the evidence or try your own question
+
+- **Repeat the calculations.** [Download the full packet](https://github.com/shapesinc/research-notes/releases/latest), unzip it and run `python3 verify.py` from the folder containing that file. The default checks work offline with Python 3.9 or later. Look for **All requested checks passed.** The [reference log](evidence/checks.txt) also includes the optional checks below.
+- **Repeat a model run.** Pick an [original problem](TRY.md#try-an-original-problem) and save the first answer before reading the solution. A fresh run may use different tools or reach a different conclusion.
+- **Test your own idea.** Use the [step-by-step guide](https://docs.shapessi.inc/discover-new-knowledge) to choose a question, make a prediction and keep a test case hidden. Record what happened in the [research log](RESEARCH-LOG.md).
+
+<details>
+<summary><strong>Optional checks for the proofs, larger boards and live archive</strong></summary>
+
+| Command | What it checks |
 | --- | --- |
-| `--extended` | More queen boards and two exact counts beyond the published square-board table |
-| `--lean` | Check the cylinder theorem and the astronomy arithmetic with [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) on your path |
-| `--live` | Compare the saved astronomical measurements with the current NASA Exoplanet Archive over HTTPS |
+| `python3 verify.py --extended` | More queen placements and two exact counts beyond the published square-board table |
+| `python3 verify.py --lean` | The board theorem and astronomy arithmetic with [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) installed |
+| `python3 verify.py --live` | The saved measurements against the current NASA Exoplanet Archive over HTTPS |
+
+</details>
 
 ## What would change our conclusions?
 
-An earlier theorem that implies the spring construction would settle a question of priority. A single board that violates a claimed bound could refute the queen argument. An explanation of how the archive chose its orbital measurement could resolve the Gaia discrepancy. None of these notes has been peer reviewed.
+A single earlier reference can settle a question of priority. For example, the spring result might appear in a paper about beads on a string. A small counterexample can expose a gap even when thousands of numerical checks pass.
 
-[Send an earlier reference, counterexample or replication](https://github.com/shapesinc/research-notes/issues/new). Please include the claim, the smallest example or source that tests it and what changed. Issues are public.
-
-To investigate a question of your own, [design an experiment](TRY.md#design-a-new-experiment), [record your predictions](RESEARCH-LOG.md) or follow the [step-by-step guide](https://docs.shapessi.inc/discover-new-knowledge).
+[Open a public issue](https://github.com/shapesinc/research-notes/issues/new) with the claim you checked, a reference or example, and what you think it changes. A page number, a failing input or a short independent calculation is enough. None of these notes has been peer reviewed.
