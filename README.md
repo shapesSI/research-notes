@@ -1,18 +1,22 @@
 # Can an AI model discover something new?
 
-We asked DeepSeek to investigate a series of problems in mathematics and astronomy. We wanted to know whether the model could spot something people had missed and produce evidence that anyone could check.
+We asked [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/) to look for mathematical patterns and possible errors in published data. Could it find something people had missed, then show enough evidence for someone else to check?
 
-We’re sharing **four experiments for public review**. In one, the model found a way to rearrange five springs without changing a single vibration frequency. In another, it flagged a possible mix-up between two measurements in a NASA catalog.
+We’re sharing **four experiments for public review**. The model found a way to rearrange five springs without changing a single vibration frequency. It also spotted a possible mix-up between two measurements in a NASA catalog. Two other experiments ask when a counting pattern becomes permanent and when the best chess positions stop changing.
 
 **Do the results hold up, and has anyone published them before?** We’ve included the prompts, proofs, data and code so you can check the claims and point us to earlier work. We haven’t established that any of the four results is new.
 
 [Read the six-page report](output/pdf/discovery-notes.pdf) · [Try the problems before seeing the answers](TRY.md#try-an-original-problem) · [Send feedback](#what-would-change-our-conclusions)
 
-## How the experiments worked
+## Who did what?
 
-We ran [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/) in the [shapesSI](https://shapessi.inc) agent harness. The harness let the model request tools, such as a Python interpreter or a web search, and use the results in its next step. OpenAI Codex posed the questions, checked the work and contributed some of the proofs.
+**OpenAI Codex designed the tests.** For one set of 25 questions, it wrote two versions of each problem. One asked whether two different spring arrangements could vibrate at exactly the same frequencies. The [specialist version](TRY.md#springs) asked for *isospectral path Laplacians*, two matrices with the same eigenvalues. Both left the solution to the model.
 
-We chose these cases after seeing the results of a larger set of experiments. They show what happened in individual runs. They leave open how often the model succeeds and how much the harness contributed. [See the selection process and who did what.](METHODS.md)
+**DeepSeek-V4.1-Flash-1214 proposed answers.** It ran in the [shapesSI](https://shapessi.inc) agent harness, the software that let it run code, search public sources and read the results. The instructions varied. In the astronomy experiment the model chose what to investigate. In the queens experiment Codex supplied a published question and asked for a proof from the definitions alone.
+
+**Codex checked the answers.** It reran calculations, looked for earlier publications and sometimes supplied a missing proof. Below we separate those contributions for each result. [Read the experimental record.](METHODS.md)
+
+We picked these four examples after seeing the answers. You can’t use them to estimate how often the model succeeds. We didn’t repeat the tests with the tools turned off, so we don’t know whether the model would have done as well without them.
 
 ## A worked example with five springs
 
@@ -22,7 +26,11 @@ Imagine someone takes apart a chain of six identical weights joined by five diff
 
 Each number tells you how stiff a spring is. The two chains use exactly the same parts. Turning one around won’t give you the other. Yet **every frequency matches**, so even a perfect measurement of the frequencies leaves two possible answers.
 
-The original question gave DeepSeek no spring values. It found a formula that generates infinitely many pairs like these. Its own numerical example fell outside the range of the formula. Codex caught the error, worked out the example above and [verified the general result](springs/README.md).
+**What the model found.** Codex supplied the number of springs and asked for infinitely many examples. It gave no stiffnesses. DeepSeek-V4.1-Flash-1214 found a formula for two arrangements that match for every value of a parameter greater than 3.
+
+**What we checked.** The model’s first illustration used 2, outside that range. Codex used 6 and multiplied all five stiffnesses by 33 to get the example above. It then [proved that the formula works throughout the range](springs/README.md) by checking a polynomial identity with exact arithmetic.
+
+**What might be new.** Researchers already knew that different systems can vibrate at the same frequencies. The narrower question is whether someone has published this family using [the same five distinct springs and six equal masses](springs/README.md#what-to-review).
 
 ### Try changing one spring
 
@@ -55,23 +63,29 @@ The [checker](springs/compare.py) compares the polynomials that determine the fr
 
 ## Three more findings
 
-### [How long can a counting pattern last?](cylinder/README.md)
+### [A counting rule that holds forever](cylinder/README.md)
 
-Wrap a board into a cylinder and count the ways to place pieces so no two pieces are one step apart diagonally. On a board nine columns wide, DeepSeek noticed that the count kept dividing evenly by two exactly five times. It tested the pattern from 17 rows onward.
+Wrap a board into a cylinder by joining its left and right edges. Count the ways to place pieces so no two are one step apart diagonally. On a board nine columns wide, **from 16 rows onward, you can divide the count by two exactly five times before it turns odd**. At 15 rows you can do it seven times.
 
-Codex found that the rule starts at **16 rows**. At 15 rows you can divide seven times. A [proof checked in Lean](cylinder/NineBoards.lean), a formal proof checker, explains why there are no more exceptions.
+**Who found what.** Codex gave the rules and asked for a pattern. DeepSeek-V4.1-Flash-1214 tested several widths. Its [code](cylinder/exploration.py) checked the nine-column pattern from 17 to 120 rows. Codex found the exact starting point and showed why the pattern must repeat. [Lean verified the proof](cylinder/NineBoards.lean).
 
-### [When do the best chess positions stop changing?](queens/README.md)
+**What to review.** [Earlier work](cylinder/README.md#earlier-results-and-the-contribution) gives the difference between the counts for even and odd numbers of pieces. Can it also establish this rule for their sum?
 
-Place queens to cover as many squares as possible. As the board grows, the winning score can increase predictably even while some winning arrangements disappear. How big must the board get before the winners settle down?
+### [When the best chess positions stop changing](queens/README.md)
 
-The [proposed proof](queens/README.md#argument-for-the-two-bounds) says the required side length grows in proportion to the number of queens. Codex found an argument first. DeepSeek later reached the same growth rate on the same account, so independence is uncertain. We checked 77,776 scores against direct counts. The general argument still needs review.
+Arrange queens to cover as many squares as possible. On boards of 9 by 9 and 11 by 11, the best score for two queens rises from 52 to 68, yet the number of winning arrangements falls from 32 to 16. How large must the board be before the same arrangements keep winning?
 
-### [Which orbit does a NASA catalog entry describe?](gaia/README.md)
+**Who found what.** Codex had already derived a proof when it gave DeepSeek-V4.1-Flash-1214 the [published problem](https://arxiv.org/pdf/2508.02545v2#page=21). It withheld the answer and proof. Both arguments say that the required side length grows in proportion to the number of queens. They say the same for the point beyond which no winning queens attack one another. Both runs used the same account, so we can’t rule out access to earlier context.
 
-DeepSeek found a planet whose listed orbit looked too small for the time it takes to go around its two stars. The number and both error bars match the small wobble of the system’s combined light in the discovery paper.
+**What to review.** The paper proved that both thresholds exist. The [proposed proof here](queens/README.md#argument-for-the-two-bounds) addresses how fast they grow. We checked 77,776 coverage scores against direct counts. The conclusion for every number of queens still depends on the proof.
 
-The orbit inferred from the published masses and period is **about 78 times larger**. We [checked both archive tables](gaia/archive.csv). An archive specialist could clarify how the value was chosen.
+### [A possible mix-up in a NASA catalog](gaia/README.md)
+
+The planet Gaia-14 AB b takes about 3.7 years to orbit two stars. Its listed orbit is only about one thirtieth the size of Earth’s. How could such a short orbit take so long?
+
+**Who found what.** Codex asked for a consequential inconsistency in a public astronomy catalog. DeepSeek-V4.1-Flash-1214 chose the catalog and the planet. The listed value and both error bars match the small wobble of the system’s combined light in [the discovery paper](https://arxiv.org/html/2612.06171v1#S6.T10). Codex checked both archive tables and used the masses and period to calculate a relative orbit **about 78 times larger**.
+
+**What to review.** The discrepancy is reproducible. An archive specialist could clarify how the value was chosen and which orbit the field is intended to describe. We have no confirmation of a catalog error.
 
 ## Check the evidence or try your own question
 
