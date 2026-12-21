@@ -62,4 +62,4 @@ We searched by mathematical description and by equivalent formulations, includin
 
 The public materials include the mathematical inputs, reusable prompts, selected calculation records, verification code and results. They exclude private account records, raw chat exports and correspondence. No account access is needed to inspect the evidence.
 
-[Return to the report](README.md) · [Suggest an earlier reference or correction](https://github.com/shapesinc/research-notes/issues/new)
+[Return to the report](README.md) · [Suggest an earlier reference or correction](https://github.com/shapesSI/research-notes/issues/new)

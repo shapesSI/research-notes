@@ -45,7 +45,7 @@ then use exact arithmetic to check every order. Show your code and output.
 Change only 275 to 276. Does the answer change?
 ```
 
-Or [download the code](https://github.com/shapesinc/research-notes/archive/refs/heads/main.zip), unzip it and run these two commands in the folder containing `verify.py`. You’ll need Python 3.9 or later.
+Or [download the code](https://github.com/shapesSI/research-notes/archive/refs/heads/main.zip), unzip it and run these two commands in the folder containing `verify.py`. You’ll need Python 3.9 or later.
 
 ```sh
 python3 springs/compare.py 33 75 110 198 275
@@ -89,7 +89,7 @@ The planet Gaia-14 AB b takes about 3.7 years to orbit two stars. Its listed orb
 
 ## Check the evidence or try your own question
 
-- **Repeat the calculations.** [Download the full packet](https://github.com/shapesinc/research-notes/releases/latest), unzip it and run `python3 verify.py` from the folder containing that file. The default checks work offline with Python 3.9 or later. Look for **All requested checks passed.** The [reference log](evidence/checks.txt) also includes the optional checks below.
+- **Repeat the calculations.** [Download the full packet](https://github.com/shapesSI/research-notes/releases/latest), unzip it and run `python3 verify.py` from the folder containing that file. The default checks work offline with Python 3.9 or later. Look for **All requested checks passed.** The [reference log](evidence/checks.txt) also includes the optional checks below.
 - **Repeat a model run.** Pick an [original problem](TRY.md#try-an-original-problem) and save the first answer before reading the solution. A fresh run may use different tools or reach a different conclusion.
 - **Test your own idea.** Use the [step-by-step guide](https://docs.shapessi.inc/discover-new-knowledge) to choose a question, make a prediction and keep a test case hidden. Record what happened in the [research log](RESEARCH-LOG.md).
 
@@ -108,4 +108,4 @@ The planet Gaia-14 AB b takes about 3.7 years to orbit two stars. Its listed orb
 
 A single earlier reference can settle a question of priority. For example, the spring result might appear in a paper about beads on a string. A small counterexample can expose a gap even when thousands of numerical checks pass.
 
-[Open a public issue](https://github.com/shapesinc/research-notes/issues/new) with the claim you checked, a reference or example, and what you think it changes. A page number, a failing input or a short independent calculation is enough. None of these notes has been peer reviewed.
+[Open a public issue](https://github.com/shapesSI/research-notes/issues/new) with the claim you checked, a reference or example, and what you think it changes. A page number, a failing input or a short independent calculation is enough. None of these notes has been peer reviewed.
