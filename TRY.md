@@ -53,7 +53,7 @@ For the first set, `110 33 75 198 275` and `75 110 33 275 198` match. The second
 
 </details>
 
-**4. Try strengths of your own.** After [downloading the files](https://github.com/shapesinc/research-notes/archive/refs/heads/main.zip), run these from the unpacked folder with Python 3.9 or newer. The second line changes one input. The third tests a different chain. The checker accepts three to seven distinct positive numbers, including fractions.
+**4. Try strengths of your own.** After [downloading the files](https://github.com/shapesSI/research-notes/archive/refs/heads/main.zip), run these from the unpacked folder with Python 3.9 or newer. The second line changes one input. The third tests a different chain. The checker accepts three to seven distinct positive numbers, including fractions.
 
 ```sh
 python3 springs/compare.py 33 75 110 198 275
@@ -216,4 +216,4 @@ Run these from the repository root. Each command checks the example in this pack
 | Queens | `python3 queens/check.py` | [Argument](queens/README.md) |
 | Astronomy | `python3 gaia/check.py` | [Source comparison](gaia/README.md) |
 
-For a compact write-up, use one paragraph each for the question, prediction, test, closest previous work and remaining uncertainty. State what you changed after seeing the answer. [Share a correction or replication](https://github.com/shapesinc/research-notes/issues/new) using only material you intend to make public.
+For a compact write-up, use one paragraph each for the question, prediction, test, closest previous work and remaining uncertainty. State what you changed after seeing the answer. [Share a correction or replication](https://github.com/shapesSI/research-notes/issues/new) using only material you intend to make public.
