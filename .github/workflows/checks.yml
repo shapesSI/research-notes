@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - run: python3 springs/test_compare.py
       - run: python3 verify.py --extended
       - name: Compare the board exploration with its saved output
         run: |
