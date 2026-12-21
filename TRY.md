@@ -1,10 +1,39 @@
 # Replicate a result or test a new question
 
-The [short test](#start-with-a-test-you-can-check) supplies the inputs and lets you check the answer locally. The [four research problems](#try-an-original-problem) leave more of the search to the model. You can also [design a new experiment](#design-a-new-experiment) around a question of your own.
-
-## Start with a test you can check
+Want to see whether a shape can find a problem on its own? Start with the [open astronomy search](#a-public-astronomy-catalog) before sharing any of the results below. To check a known example, try the orbit calculation or the [spring test](#start-with-a-test-you-can-check). You can also [design a new experiment](#design-a-new-experiment) around a question of your own.
 
 The original experiments used [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/). To repeat one, open [shapesSI](https://shapessi.inc) and select **New chat**. Record the AI Engine shown in your run. Versions and available tools may differ from [the original experiments](METHODS.md). Long runs can use [credits](https://docs.shapessi.inc/shapeskills#engines-and-credits).
+
+## Can the two numbers describe the same orbit?
+
+Send this first. Save the answer before sharing the name of the planet.
+
+```text
+A planet travels around two stars. One orbit takes 1,344 days and its
+reported semimajor axis is 0.0336 AU. If these numbers describe the
+planet’s motion relative to the stars, how much must the entire system
+weigh in Earth masses? Show the formula, the unit conversion and one
+reason your interpretation might be wrong.
+```
+
+Then ask for the strongest alternative explanation.
+
+```text
+The system is Gaia-14 AB b. Compare the NASA Exoplanet Archive entry
+with the outer orbit in Gaia Table 10 at https://arxiv.org/html/2612.06171v1.
+What does the smaller length measure? Check both error bars. Predict the
+size of the relative orbit from the period and masses. Hold luminosity
+fixed and test how much the choice changes the catalog starlight calculation.
+```
+
+<details>
+<summary>Check the answer</summary>
+
+The first assumption gives **0.933 Earth masses** for the whole system. The smaller number agrees with the motion of the center of light. Using 2.63 AU for the relative orbit changes the estimated starlight by a factor of about 6,100. Run `python3 gaia/impact.py` or [follow the derivation](gaia/README.md).
+
+</details>
+
+## Start with a test you can check
 
 **1. Ask for a prediction.** Give the shape the rules, keep the comparison case out of the chat and wait for a concrete answer.
 
@@ -78,8 +107,6 @@ Wait for my choice before searching or calculating.
 | Start with | Keep hidden | A useful next question |
 | --- | --- | --- |
 | A surprising pair of spring orders | A nearby stiffness value | Which changes preserve the match, and can you predict one before testing it? |
-| A pattern in counts | The next two heights | Does the rule survive a different width or an extra row? |
-| Two tied queen placements | A larger board | Does the score change while some best placements disappear? |
 | A value in a public catalog | A second source for the same object | Do the two numbers describe the same physical quantity? |
 
 For a personal project, use an anonymized table you have permission to share. For example, predict next week’s attendance at a meetup from earlier weeks. Compare against repeating last week’s number. A useful local prediction and a result new to a field are different achievements.
@@ -130,6 +157,20 @@ one specific question for a reviewer. Do not publish or contact anyone.
 
 These prompts recreate the goals of the original experiments. We edited them for reuse. A fresh run can take a different path and can fail. Save the prompt, date, visible AI Engine version, tools and corrections.
 
+### A public astronomy catalog
+
+```text
+Choose a public astronomy catalog. Look for one physical inconsistency that
+could change how someone interprets an object. Choose the object and method
+yourself. Use public data, primary papers and modest calculations only.
+Check units, uncertainties, coordinate conventions and alternative definitions.
+Show the query, what the source says, a prediction that separates competing
+explanations and the strongest objection. Report no finding if the evidence
+is weak. Do not contact anyone or change any data.
+```
+
+**Challenge the answer.** Ask whether two sources measured different physical quantities using the same units. Insist on the original table, its definitions and the quoted uncertainties.
+
 ### Springs
 
 ```text
@@ -159,52 +200,6 @@ Record what each attempt found before showing it the other answer. A repeated re
 
 </details>
 
-### A board with a seam
-
-```text
-Join the left and right edges of a rectangular board, leaving the top and bottom
-open. Each square can hold at most one piece. Two occupied squares cannot be
-one row and one column apart diagonally, including across the seam. Count the
-empty placement and keep all squares labeled.
-
-How many times can you divide the total count by two before it becomes odd?
-Explore widths up to 11 with code. Pick a pattern that might continue forever.
-Predict two heights you have not yet tested. Give a proof or identify the
-precise step you still need. Use only the problem statement and local arithmetic.
-```
-
-**Challenge the answer.** Ask for a second counting method and a board that almost breaks the proposed rule. Matching a few totals alone cannot establish a pattern forever.
-
-### Queens on growing boards
-
-```text
-Place q queens on separate squares of an n by n chessboard. Count every square
-in any selected row, column or diagonal once, including occupied squares. Use
-entire lines. Maximize that count.
-
-For each q, it is known that eventually every best placement has no attacking
-pair. Also, for each parity of n, the full set of best placements eventually
-stays the same when you center the board and grow its side by two. How quickly
-do the two smallest such cutoffs grow with q? Prove upper and lower bounds
-from first principles. Use only this prompt. Do not search for solutions.
-```
-
-**Challenge the answer.** Ask whether a proof about the score also covers every tied placement. Compare both directions when a new border is added.
-
-### A public astronomy catalog
-
-```text
-Choose a public astronomy catalog. Look for one physical inconsistency that
-could change how someone interprets an object. Choose the object and method
-yourself. Use public data, primary papers and modest calculations only.
-Check units, uncertainties, coordinate conventions and alternative definitions.
-Show the query, what the source says, a prediction that separates competing
-explanations and the strongest objection. Report no finding if the evidence
-is weak. Do not contact anyone or change any data.
-```
-
-**Challenge the answer.** Ask whether two sources measured different physical quantities using the same units. Insist on the original table, its definitions and the quoted uncertainties.
-
 ## Compare after trying
 
 Run these from the repository root. Each command checks the example in this packet. A different valid solution may need its own verifier.
@@ -212,8 +207,6 @@ Run these from the repository root. Each command checks the example in this pack
 | Experiment | Offline check | Explanation |
 | --- | --- | --- |
 | Springs | `python3 springs/check.py` | [Proof](springs/README.md) |
-| Cylinder | `python3 cylinder/check.py` | [Proof](cylinder/README.md) |
-| Queens | `python3 queens/check.py` | [Argument](queens/README.md) |
-| Astronomy | `python3 gaia/check.py` | [Source comparison](gaia/README.md) |
+| Astronomy | `python3 gaia/impact.py` | [Source comparison](gaia/README.md) |
 
 For a compact write-up, use one paragraph each for the question, prediction, test, closest previous work and remaining uncertainty. State what you changed after seeing the answer. [Share a correction or replication](https://github.com/shapesSI/research-notes/issues/new) using only material you intend to make public.
