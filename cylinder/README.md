@@ -32,7 +32,7 @@ Keep the remainder modulo 64 of each entry. Addition preserves remainders. [The 
 
 The theorem gives the number of even-size placements **minus** the number of odd-size placements. Here we need their **sum**. At heights 16 and 17 the differences are 0 and 64. Both sums have remainder 32 modulo 64. The earlier signed result gives parity but does not directly give the five halvings.
 
-The discovery run [checked the pattern](exploration.py) from 17 to 120. Its [printed table](exploration.txt) shows the run starting one row earlier. It used a shifted index $j$ for physical column $2j+r$ modulo 9 in row $r$. The next row excludes positions $j$ and $j-1$, which accounts for the different-looking code. Codex identified the sharp threshold and produced the proof. We found no earlier statement of this threshold. The fixed width is an important limitation.
+DeepSeek-V4.1-Flash-1214 [checked the pattern](exploration.py) from 17 to 120. Its [printed table](exploration.txt) shows the run starting one row earlier. It used a shifted index $j$ for physical column $2j+r$ modulo 9 in row $r$. The next row excludes positions $j$ and $j-1$, which accounts for the different-looking code. OpenAI Codex identified the sharp threshold and produced the proof. We found no earlier statement of this threshold. The fixed width is an important limitation.
 
 ## Additional numerical check on square boards
 

@@ -42,7 +42,7 @@ The added border has radius $(n+1)/2>3R$. Extending the board adds one cell to e
 
 ## What came from which run
 
-Codex first found the argument above. A subsequent DeepSeek run received the problem without the solution or a target rate. It obtained the same order of growth using a larger central box and the sufficient bound $3000q$ for $q\ge3$. A rounding step in that run required care for $q=2$. The written argument above handles $q=2$ directly. Both runs used the same account, so independence is unverified.
+OpenAI Codex first found the argument above. A subsequent DeepSeek-V4.1-Flash-1214 run received the problem without the solution or a target rate. It obtained the same order of growth using a larger central box and the sufficient bound $3000q$ for $q\ge3$. A rounding step in that run required care for $q=2$. The written argument above handles $q=2$ directly. Both runs used the same account, so independence is unverified.
 
 The second run also counted coverage for centered, nonattacking placements with all line intersections inside the board. Its formula is implemented in [check.py](check.py). Begin with $2qn-q^2$ squares in the selected rows and columns. Add the diagonal lengths, subtract $4q^2$ diagonal incidences with rows and columns, restore each incidence at a selected row-column crossing once, then remove crossings of opposite diagonals outside selected rows and columns that land on a square.
 

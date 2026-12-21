@@ -43,7 +43,7 @@ WHERE pl_name = 'Gaia-14 AB b' AND default_flag = 1
 
 For the composite row replace `ps` with `pscomppars` and remove the default-flag condition. [The first formal check](Row.lean) tests the arithmetic using the reported stellar mass. [The second](Orbit.lean) checks a conservative inequality and brackets the relative orbit. Lean verifies integer comparisons under specified inputs and unit conventions. It cannot determine what a catalog field was intended to mean.
 
-DeepSeek chose the object, flagged the mismatch and checked the first inequality. Codex checked the mapping against the paper and archive tables and added the second formal calculation. We welcome a source explaining the field choice.
+DeepSeek-V4.1-Flash-1214 chose the object, flagged the mismatch and checked the first inequality. OpenAI Codex checked the mapping against the paper and archive tables and added the second formal calculation. We welcome a source explaining the field choice.
 
 **Acknowledgment.** This work used the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html), operated by the California Institute of Technology for NASA under the Exoplanet Exploration Program, and the [Gaia Collaboration’s analysis](https://arxiv.org/abs/2612.06171).
 

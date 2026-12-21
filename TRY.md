@@ -4,7 +4,7 @@ The [short test](#start-with-a-test-you-can-check) supplies the inputs and lets 
 
 ## Start with a test you can check
 
-For a run in the original harness, open [shapesSI](https://shapessi.inc) and select **New chat**. Record the AI Engine shown in your run. Versions and available tools may differ from [the original experiments](METHODS.md). Long runs can use [credits](https://docs.shapessi.inc/shapeskills#engines-and-credits).
+The original experiments used [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/). To repeat one, open [shapesSI](https://shapessi.inc) and select **New chat**. Record the AI Engine shown in your run. Versions and available tools may differ from [the original experiments](METHODS.md). Long runs can use [credits](https://docs.shapessi.inc/shapeskills#engines-and-credits).
 
 **1. Ask for a prediction.** Give the shape the rules, keep the comparison case out of the chat and wait for a concrete answer.
 
@@ -142,6 +142,22 @@ general statement or explain the gap. Use exact arithmetic where possible.
 ```
 
 **Challenge the answer.** Ask for the characteristic polynomial for each arrangement. Round-off can make two close frequencies look identical. Check whether sorting the strengths really gives the same list.
+
+<details>
+<summary><strong>Ask the same question in mathematical language</strong></summary>
+
+The original study used two versions of each question. This version gives the same search a specialist’s vocabulary. Try it in another chat before comparing the two approaches.
+
+```text
+Find a one-parameter family of isospectral weighted path Laplacians on
+six vertices with free ends. The five positive edge weights must agree
+as multisets. Exclude reversal and require the ratios to vary. Prove
+equality of characteristic polynomials and state the parameter domain.
+```
+
+Record what each attempt found before showing it the other answer. A repeated result on the same account may reflect shared context.
+
+</details>
 
 ### A board with a seam
 

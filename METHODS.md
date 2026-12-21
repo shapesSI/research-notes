@@ -1,25 +1,51 @@
-# What the experiments can show
+# How the four experiments were run
 
-These notes report selected work from December 18-20, 2026. We selected cases with a sharply stated claim, an inspectable check and a specific question for a reviewer. We looked across open-ended investigations and a separate 50-chat exploration of 25 questions, each asked in two styles. The queen follow-up was an additional run. The collection is neither a random sample nor a pre-registered benchmark. We omit incomplete attempts, known demonstrations and weaker claims. Selection happened after the outcomes were visible.
+From December 18 to 20, 2026, we ran several open-ended investigations and a separate set of 25 questions asked in two ways, for 50 chats in that set. The springs came from that set. The cylinder and catalog investigations were separate. The question about queen placements was a later follow-up.
+
+After reviewing the answers, we picked four cases with a precise claim, a check someone else could run and a specific question for a reviewer. We left out failed attempts, known demonstrations and weaker claims. The four cases span different experiments. They cannot tell us how often a fresh run would succeed.
 
 ## System and roles
 
-We ran the experiments in [shapesSI](https://shapessi.inc) using its agent harness. The harness passed the question to the model, ran permitted tools on request and returned the outputs to the model. The saved generation records for the featured runs identify **[DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/)**. This is the recorded generation identifier. It does not identify every auxiliary service or guarantee a future run will use that release.
+| Part of the experiment | What it did |
+| --- | --- |
+| [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/) | Generated the answers and chose which available tools to request. This is the model identifier in the saved generation records for the featured runs. |
+| [shapesSI](https://shapessi.inc) agent harness | Passed the request to the model, ran permitted tools and returned their output. We did not repeat these tasks with the same model outside the harness, so we cannot measure its effect. |
+| OpenAI Codex | Wrote the problems, requested follow-ups, checked calculations, searched for prior work and developed some of the mathematics. The resulting notes have not been peer reviewed. |
 
-**OpenAI Codex** served as experimenter and verifier. It composed prompts, compared results against the literature and supplied additional mathematics and code. No independent human review or endorsement from a provider, author or data archive is implied.
+“Expert” described how Codex worded a question. The two spring requests asked for the same kind of construction. One described weights and springs. The other asked for a one-parameter family of isospectral weighted path Laplacians. Codex supplied the constraints and left the construction and proof to the model.
 
-| Case | Problem supplied to the run | Contribution of DeepSeek and its tools | Contribution of Codex |
-| --- | --- | --- | --- |
-| [Springs](springs/README.md) | Six equal masses and a family of rearrangements of the same five positive springs | Gave the two permutations, a parameterization and an algebraic argument, using code | Checked the domain, replaced an out-of-range illustration and verified the polynomial identity |
-| [Cylinder](cylinder/README.md) | Diagonal exclusion on a wrapped board and a search for divisibility patterns | Chose widths, generated tables and explicitly tested the plateau on width nine | Identified the sharp threshold, found the repeating state and wrote the Lean proof |
-| [Queens](queens/README.md) | The two growth questions, with no proposed rate or proof supplied in the prompt | Gave a linear bound and a coverage calculation without visible tool calls | Had already derived a proof. Checked the later argument and supplied the tighter proof presented here |
-| [Gaia-14](gaia/README.md) | Find a consequential inconsistency in a public astronomical catalog | Chose the catalog and target, used web and calculation tools, compared against the paper and then checked an integer inequality in Lean | Repeated the queries, distinguished the orbital scales and verified a conservative inequality |
+## What each request left to the model
+
+### Springs
+
+- **Given.** Six equal masses, free ends, five positive stiffnesses, two orders unrelated by reversal and a request for infinitely many ratios.
+- **Model contribution.** The everyday-language run produced the two orders, a formula and an algebraic argument. Its example used $t=2$ outside the stated domain $t>3$. The technical version returned the same family after a follow-up asking for direct algebra. The follow-up allowed repeated values. The resulting family still has distinct strengths for $t>3$.
+- **Codex contribution.** Verified the domain and the polynomial identity, then used $t=6$ for the [integer example](springs/README.md). Both chats used the same account. We count one construction.
+
+### Nine-column cylinder
+
+- **Given.** The placement rules and the instruction to find a general law for repeated halving. Codex left the dimensions and conjecture open. The request allowed code and excluded web search.
+- **Model contribution.** Generated tables for several widths. The [exploration](cylinder/exploration.py) tests nine columns at heights 17 through 120. The final answer emphasized another width. The evidence for this observation comes from the code and [printed table](cylinder/exploration.txt).
+- **Codex contribution.** Identified the last exception at 15, compared the 512 remainders at heights 22 and 24, and wrote the [Lean proof](cylinder/NineBoards.lean) for all heights from 16. This settles the fixed-width case. A law with both dimensions growing remains open here.
+- **Separate computation.** Another request asked for the 19 and 20 square-board counts beyond the published table. Two [independent counting programs](cylinder/squares) agree with the reported integers. Neither count is needed for the nine-column proof.
+
+### Queen placements
+
+- **Given.** The paper, its definitions and both growth questions. Codex asked for reasoning from the problem alone and withheld its own proof and proposed rate.
+- **Model contribution.** Derived linear growth for both thresholds, including a sufficient upper bound of $3000q$ for $q\ge3$, and a coverage formula. No tool calls were visible. A rounding step needed separate treatment for two queens.
+- **Codex contribution.** Had derived the [tighter argument presented here](queens/README.md) first. Checked the later coverage formula against direct counts. Shared account history means the model’s answer cannot establish an independent second discovery.
+
+### Gaia-14 AB b
+
+- **Given.** Look for a consequential physical inconsistency, use public observations, rule out alternative explanations and quantify a check. Codex did not specify a catalog, object or field.
+- **Model contribution.** Chose the target, compared the catalog with the original paper and flagged the match with the photocenter, the combined light of the system. At Codex’s request it checked a numerical inconsistency in [Lean](gaia/Row.lean).
+- **Codex contribution.** Repeated the archive queries, distinguished the relative orbit from motion about the common center of mass, and [checked a second inequality](gaia/Orbit.lean). These checks establish a mismatch between scales. They cannot determine the archive’s intent.
 
 ## What a replay means
 
-The [recipe](TRY.md) reconstructs the problems without giving away the answers. The prompts are edited for reuse. In the board investigation a follow-up asked for a conclusion after extended exploration. The final response emphasized a different width. The width-nine observation is traceable to the saved [exploration code](cylinder/exploration.py) and [output](cylinder/exploration.txt). In the astronomy investigation a second request explicitly asked for a Lean check.
+The [replication guide](TRY.md) contains edited prompts. It distinguishes a short exercise with supplied numbers from the original search problem. Separate chats on the same account may share context. We also cannot tell whether a result appeared in the model’s training data. A new chat may use a different model version or different tools.
 
-Separate chats on one account do not establish isolation from earlier context. The first and second queen arguments in particular should not be counted as independent discoveries. Neither prior exposure through training nor the effect of the harness can be isolated here. We did not run a matched comparison against the same model without the harness. The packet supports checking the results without reproducing the original AI behavior.
+The verification code lets readers check the published results even if a fresh run fails to find them. A passing calculation establishes neither the original search path nor who first discovered the result.
 
 ## What is verifiable
 
